@@ -1,0 +1,178 @@
+name: FolderPeek
+options:
+  bundleIdPrefix: com.folderpeek
+  deploymentTarget:
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "2"
+    CODE_SIGN_IDENTITY: "-"
+    DEAD_CODE_STRIPPING: true
+
+targetTemplates:
+  QuickLookExtension:
+    type: app-extension
+    platform: macOS
+    settings:
+      base:
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+          - "@executable_path/../../../../Frameworks"
+
+targets:
+  FolderPeek:
+    type: application
+    platform: macOS
+    sources:
+      - path: FolderPeek
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app
+        CODE_SIGN_ENTITLEMENTS: FolderPeek/FolderPeek.entitlements
+        INFOPLIST_FILE: FolderPeek/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: FolderPreview
+        embed: true
+        codeSign: true
+      - target: ArchivePreview
+        embed: true
+        codeSign: true
+      - target: CodePreview
+        embed: true
+        codeSign: true
+      - target: MarkdownPreview
+        embed: true
+        codeSign: true
+      - target: EPUBPreview
+        embed: true
+        codeSign: true
+      - target: LaTeXPreview
+        embed: true
+        codeSign: true
+      - target: AppBundlePreview
+        embed: true
+        codeSign: true
+    scheme: {}
+
+  FolderPreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/FolderPreview
+        excludes:
+          - Info.plist
+      - path: Shared/Models
+      - path: Shared/Utilities
+      - path: Shared/UI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.folder-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/FolderPreview/FolderPreview.entitlements
+        INFOPLIST_FILE: Extensions/FolderPreview/Info.plist
+
+  ArchivePreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/ArchivePreview
+        excludes:
+          - Info.plist
+      - path: Shared/Models
+      - path: Shared/Archive
+      - path: Shared/UI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.archive-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/ArchivePreview/ArchivePreview.entitlements
+        INFOPLIST_FILE: Extensions/ArchivePreview/Info.plist
+
+  CodePreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/CodePreview
+        excludes:
+          - Info.plist
+      - path: Shared/Models
+      - path: Shared/Web
+      - path: Shared/WebResources
+      - path: Shared/HighlightLanguages
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.code-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/CodePreview/CodePreview.entitlements
+        INFOPLIST_FILE: Extensions/CodePreview/Info.plist
+
+  MarkdownPreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/MarkdownPreview
+        excludes:
+          - Info.plist
+      - path: Shared/Web
+      - path: Shared/WebResources
+      - path: Shared/MathResources
+      - path: Shared/HighlightLanguages
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.markdown-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/MarkdownPreview/MarkdownPreview.entitlements
+        INFOPLIST_FILE: Extensions/MarkdownPreview/Info.plist
+
+  EPUBPreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/EPUBPreview
+        excludes:
+          - Info.plist
+      - path: Shared/Models
+      - path: Shared/Archive
+      - path: Shared/UI
+      - path: Shared/Web
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.epub-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/EPUBPreview/EPUBPreview.entitlements
+        INFOPLIST_FILE: Extensions/EPUBPreview/Info.plist
+
+  LaTeXPreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/LaTeXPreview
+        excludes:
+          - Info.plist
+      - path: Shared/Web
+      - path: Shared/WebResources
+      - path: Shared/MathResources
+      - path: Shared/HighlightLanguages
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.latex-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/LaTeXPreview/LaTeXPreview.entitlements
+        INFOPLIST_FILE: Extensions/LaTeXPreview/Info.plist
+
+  AppBundlePreview:
+    templates: [QuickLookExtension]
+    sources:
+      - path: Extensions/AppBundlePreview
+        excludes:
+          - Info.plist
+      - path: Shared/Models
+      - path: Shared/Archive
+      - path: Shared/Utilities
+      - path: Shared/UI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.folderpeek.app.app-bundle-preview
+        CODE_SIGN_ENTITLEMENTS: Extensions/AppBundlePreview/AppBundlePreview.entitlements
+        INFOPLIST_FILE: Extensions/AppBundlePreview/Info.plist
