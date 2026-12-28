@@ -23,7 +23,7 @@ Quick Look previews on macOS for things Finder can't show well: folders, archive
 ## Build and install
 
 ```bash
-git clone https://github.com/vtggh6wcbs-cell/folder-peek.git
+git clone https://github.com/mranbuilds/folder-peek.git
 cd folder-peek
 ./build.sh --install
 ```
