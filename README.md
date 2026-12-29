@@ -1,5 +1,9 @@
 # FolderPeek
 
+![FolderPeek: press Space on a file in Finder to preview it](demo.gif)
+
+*A drawing that shows how it works, not a screen recording.*
+
 Quick Look previews on macOS for things Finder can't show well: folders, archives, code, Markdown, LaTeX, e-books and app bundles. Select a file in Finder and press **Space**.
 
 ## What it previews
